@@ -1,0 +1,19 @@
+CC = gcc
+CFLAGS = -Wall -Wextra
+
+SERVER_SOURCE = biboServer.c
+SERVER_EXECUTABLE = biboServer
+
+CLIENT_SOURCE = biboClient.c
+CLIENT_EXECUTABLE = biboClient
+
+all: $(SERVER_EXECUTABLE) $(CLIENT_EXECUTABLE)
+
+$(SERVER_EXECUTABLE): $(SERVER_SOURCE)
+	$(CC) $(CFLAGS) -o $@ $<
+
+$(CLIENT_EXECUTABLE): $(CLIENT_SOURCE)
+	$(CC) $(CFLAGS) -o $@ $<
+
+clean:
+	rm -f $(SERVER_EXECUTABLE) $(CLIENT_EXECUTABLE)
